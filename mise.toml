@@ -4,7 +4,6 @@
 [tasks."check:fix"]
 run = [{ tasks = ["lint:golangci:fix", "lint:deadcode", "lint:gofix", "fmt"] }]
 
-
 [tasks."lint"]
 run = [{ tasks = ["lint:golangci", "lint:deadcode", "lint:gofix"] }]
 
