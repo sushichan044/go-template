@@ -1,8 +1,8 @@
 [tools]
 "golangci-lint" = "latest"
 
-[deps.go]
-auto = true
+[tasks."check:fix"]
+run = [{ tasks = ["lint:golangci:fix", "lint:deadcode", "lint:gofix", "fmt"] }]
 
 
 [tasks."lint"]
@@ -33,9 +33,6 @@ hide = true
 run = "go fix ./..."
 hide = true
 
-[tasks."lint:fix"]
-run = [{ tasks = ["lint:golangci:fix", "lint:deadcode", "lint:gofix"] }]
-
 [tasks.fmt]
 description = "Format code"
 run = "golangci-lint fmt"
@@ -43,10 +40,3 @@ run = "golangci-lint fmt"
 [tasks.test]
 description = "Run tests"
 run = "go test ./... -cover -json | go tool tparse -all"
-
-[tasks.clean]
-description = "Remove generated files"
-run = """
-rm -rf bin/
-go clean
-"""
